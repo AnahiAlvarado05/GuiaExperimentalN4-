@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Practica Experimental</title>
+        <link rel="stylesheet" href="/css/index.css">
+    </head>
+
+    <body>
+        <main>
+            <h1>Analizador de Texto</h1>
+
+            <button onclick="document.execCommand('bold')">Negrita</button>
+            <button onclick="document.execCommand('italic')">Cursiva</button>
+            <button onclick="document.execCommand('underline')">Subrayado</button>
+            <button onclick="cambiarTamaño('increase')">A+</button>
+            <button onclick="cambiarTamaño('decrease')">A-</button>
+            <button onclick="document.execCommand('copy')">Copiar</button>
+            <button id="cutBtn">Cortar</button>
+            <button id="pasteBtn">Pegar</button>
+
+            <div id="dato" contenteditable="true" class="editor"></div>
+            <br>
+            <input type="text" id="palabra" placeholder="Palabra a buscar">
+            <input type="text" id="caracter" placeholder="Carácter" maxlength="1">
+            <input type="text" id="fragmento" placeholder="Texto a añadir">
+
+            <br><br>
+            <button onclick="resultado()">Mostrar Estadísticas</button>
+            <div id="resultado"></div>
+
+            <style>
+                .editor {
+                    min-height: 140px;
+                    border: 1px solid #ccc;
+                    padding: 8px;
+                    font-size: 16px;
+                }
+            </style>
+
+            <script src="/js/funciones.js"></script>
+            <script src="/js/boton.js"></script>
+
+            <script>
+                const editor = document.getElementById('dato');
+
+                document.getElementById('cutBtn').addEventListener('click', async () => {
+                    const selection = window.getSelection().toString();
+                    if (selection) {
+                        await navigator.clipboard.writeText(selection);
+                        document.execCommand('delete');
+                    }
+                });
+
+                document.getElementById('pasteBtn').addEventListener('click', async () => {
+                    const text = await navigator.clipboard.readText();
+                    document.execCommand('insertText', false, text);
+                });
+            </script>
+        </main>
+
+        <footer>
+            <p>Patricia Macias Astudillo - Anahi Alvarado Suárez</p>
+        </footer>
+
+    </body>
+</html>

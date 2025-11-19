@@ -1,0 +1,100 @@
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Courier New', Courier, monospace;
+    background: #f7f7f7;
+    color: #222;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Estilos mínimos: botones y recuadro de resultado (fuente monoespaciada) */
+
+button{
+    background: #efefef;
+    color: #222;
+    border: 1px solid #cfcfcf;
+    padding: 6px 10px;
+    margin: 4px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background .12s ease, transform .06s ease;
+}
+
+button:hover{
+    background: #e2e2e2;
+}
+
+button:active{
+    transform: translateY(1px);
+}
+
+/* Mantener editor neutro (no muy colorido) */
+.editor {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    padding: 8px;
+    min-height: 140px;
+    font-size: 16px;
+    color: #222;
+    font-family: 'Courier New', Courier, monospace;
+    width: 100%;
+    max-width: 600px;
+    box-sizing: border-box;
+}
+
+/* Recuadro de resultados con fuente tipo máquina de escribir */
+#resultado {
+    background: #fbfbf8;
+    border: 1px solid #e4e1da;
+    color: #222;
+    padding: 15px;
+    border-radius: 6px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 14px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    text-align: left;
+    word-break: break-word;
+    width: 90%;
+    max-width: 700px;
+    box-sizing: border-box;
+}
+
+/* Adaptación responsive pequeña */
+@media (max-width:600px){
+    button{padding:5px 8px;font-size:13px}
+    .editor{font-size:15px}
+    #resultado{font-size:13px}
+}
+
+footer {
+    background: #f5f5f5;
+    border-top: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+    color: #666;
+    font-size: 13px;
+    margin-top: auto;
+}
+
+main {
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Courier New', Courier, monospace;
+    background: #f7f7f7;
+    color: #222;
+}
